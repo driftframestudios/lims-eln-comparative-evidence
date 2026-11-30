@@ -12,7 +12,7 @@ chronology and contribution credit.
 
 ## Start with a comparison
 
-**Quick start, from this checkout with Python 3.12 or newer:**
+**Quick start, from the repository root with Python 3.11 or newer:**
 
 ```bash
 comparison_work="$(mktemp -d)"
@@ -81,7 +81,8 @@ for evidence admission and recovery procedures.
 
 ## Quickest proof
 
-After installing the validation extra with Python 3.11 or newer, run:
+From the repository root with Python 3.11 or newer, install the validation
+extra and run:
 
 ```bash
 python3 -m pip install --disable-pip-version-check --editable ".[validation]"
