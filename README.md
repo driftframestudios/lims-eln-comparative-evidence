@@ -65,44 +65,6 @@ Choose an environment through [Program #54](https://github.com/driftframestudios
 and follow [#40](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/40)
 for evidence admission and recovery procedures.
 
-## First receipt
-
-[Open the public Golden Specimen report](https://cometspectrum.io/reports/golden-specimen/comparison.html)
-or [inspect its machine-readable JSON](https://cometspectrum.io/reports/golden-specimen/comparison.json).
-Across 17 decision-relevant paths, the accepted report records:
-
-| Classification | Count | Meaning |
-| --- | ---: | --- |
-| Agreement | 10 | Both producers emit the same decision-relevant value. |
-| Explainable variation | 4 | Execution-owned identifiers or timestamps differ while the compared meaning remains aligned. |
-| Material divergence | 3 | Scientific values need an accountable mapping before a reviewer can treat them as equivalent. |
-
-Both report inputs retain simulated authority. The public report supports
-inspection and design decisions; environment-observed evidence enters through
-the separate admission and acceptance route described below.
-
-[`release/repository-role.json`](release/repository-role.json) is the direct
-machine-readable route to the repository role, accepted comparison result,
-promotion state, and publication coordinates. The living orientation set is
-[`machine-node.json`](machine-node.json),
-[`first-receipt.json`](first-receipt.json), and
-[`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json).
-
-## Current state
-
-| Coordinate | Role | Source owner |
-| --- | --- | --- |
-| Annotated `comparison-v0.3.2` tag | Immutable accepted comparison release and report baseline | [`release/repository-role.json`](release/repository-role.json) and the promotion observation under [`receipts/`](receipts/) |
-| Protected `main` | Accepted source, including later reviewed implementation; signed tags identify release baselines | [`release/repository-role.json`](release/repository-role.json) and reviewed pull requests |
-| `develop` | Reconciled integration line for the next reviewed source extension | [`machine-node.json`](machine-node.json), [`first-receipt.json`](first-receipt.json), and [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) |
-| `docs` | Generated, source-bound public projection | [`projection-manifest.json`](https://cometspectrum.io/projection-manifest.json) and [`tools/build_pages.py`](tools/build_pages.py) |
-
-`develop` retains the accepted 0.3.2 report and release identities until a
-later protected promotion establishes a successor. The current living horizon
-places the Program specification constellation handoff in `ready` state; the
-machine lifecycle remains `settling` until that receiver records the distinct
-release, observation, publication, and report coordinates.
-
 ## Choose your route
 
 | Reader job | Start here | Continue with |
@@ -140,6 +102,44 @@ python3 tools/verify_release_history.py
 Passing checks establish source-owned behavior and identities at the inspected
 revision. Reader comprehension, Program-side receipt, observed-environment
 claims, hosted changes, and release acceptance retain their named receivers.
+
+## First receipt
+
+[Open the public Golden Specimen report](https://cometspectrum.io/reports/golden-specimen/comparison.html)
+or [inspect its machine-readable JSON](https://cometspectrum.io/reports/golden-specimen/comparison.json).
+Across 17 decision-relevant paths, the accepted report records:
+
+| Classification | Count | Meaning |
+| --- | ---: | --- |
+| Agreement | 10 | Both producers emit the same decision-relevant value. |
+| Explainable variation | 4 | Execution-owned identifiers or timestamps differ while the compared meaning remains aligned. |
+| Material divergence | 3 | Scientific values need an accountable mapping before a reviewer can treat them as equivalent. |
+
+Both report inputs retain simulated authority. The public report supports
+inspection and design decisions; environment-observed evidence enters through
+the separate admission and acceptance route described below.
+
+[`release/repository-role.json`](release/repository-role.json) is the direct
+machine-readable route to the repository role, accepted comparison result,
+promotion state, and publication coordinates. The living orientation set is
+[`machine-node.json`](machine-node.json),
+[`first-receipt.json`](first-receipt.json), and
+[`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json).
+
+## Current state
+
+| Coordinate | Role | Source owner |
+| --- | --- | --- |
+| Annotated `comparison-v0.3.2` tag | Immutable accepted comparison release and report baseline | [`release/repository-role.json`](release/repository-role.json) and the promotion observation under [`receipts/`](receipts/) |
+| Protected `main` | Accepted source, including later reviewed implementation; signed tags identify release baselines | [`release/repository-role.json`](release/repository-role.json) and reviewed pull requests |
+| `develop` | Reconciled integration line for the next reviewed source extension | [`machine-node.json`](machine-node.json), [`first-receipt.json`](first-receipt.json), and [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) |
+| `docs` | Generated, source-bound public projection | [`projection-manifest.json`](https://cometspectrum.io/projection-manifest.json) and [`tools/build_pages.py`](tools/build_pages.py) |
+
+`develop` retains the accepted 0.3.2 report and release identities until a
+later protected promotion establishes a successor. The current living horizon
+places the Program specification constellation handoff in `ready` state; the
+machine lifecycle remains `settling` until that receiver records the distinct
+release, observation, publication, and report coordinates.
 
 ## Evidence posture
 
