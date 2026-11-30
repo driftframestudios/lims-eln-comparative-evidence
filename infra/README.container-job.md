@@ -4,7 +4,7 @@ This repository uses the prepared-input and confined-runtime pattern from Enterp
 
 ## Prepare and run
 
-Choose a reviewed source checkout or a verified source-carrier component. Keep it quiescent during preparation. This route records content digests; the accepted source receipt supplies Git lineage separately. Select new external context and output paths in `LIMS_JOB_CONTEXT` and
+Choose a reviewed source checkout or a verified source-carrier component. Keep it quiescent during preparation. This route records content digests; the accepted source receipt supplies Git lineage separately. Select new absolute external context and output paths in `LIMS_JOB_CONTEXT` and
 `LIMS_JOB_OUTPUT`. The output directory belongs to the invoking non-root user.
 Set the patch and architecture variables described below before starting. Export
 the context and output paths so Compose can read them.
