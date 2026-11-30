@@ -123,21 +123,38 @@ directory. Inspect and remove an abandoned sibling only after confirming its
 owning process has ended. Previously published bundles retain their names and
 bytes throughout recovery.
 
-`KeyboardInterrupt` and `SystemExit` retain their control meaning after all
-remaining owned cleanup has been attempted once. They carry `stage`,
-`published`, and `pending_name`; successful staging removal clears the pending
-name. A primary interruption keeps subsequent failures in `cleanup_error`.
-When teardown introduces the first interruption, an earlier ordinary failure
-remains available as `primary_error` and the exception cause. Other cleanup
-observations remain in `cleanup_error`. Interruption after publication keeps
-the complete bundle visible and reports `published=True` for verification.
-The content reader and direct inventory receiver preserve the same interruption
-and ordinary-cause relationship at their own error translations. File-I/O
-boundaries recognize the shared helpers' direct teardown groups as
-cleanup-only outcomes: a successful read or write keeps `primary_error=None`,
-and remaining stream/descriptor close observations stay in `cleanup_error`.
-Administrative normalization stays local: the released two-file publisher retains its existing
-error policy and destination contract.
+The administrative publisher carries one invocation state through preparation,
+acquisition, writing, verification, staging sync, exclusive publication, parent
+sync, and cleanup. A dedicated staging owner records the descriptor and directory
+identity as they are acquired, then attempts each release once. Descriptor zero
+is an owned descriptor. The publication operation transfers the private name to
+the final name while termination signals wait for the ownership record.
+
+| Boundary | Receiving behavior |
+| --- | --- |
+| Before exclusive rename | The final name retains its prior state; the owner releases its staging directory |
+| After exclusive rename | The final name contains the complete bundle; the owner releases its descriptor |
+| Operation plus teardown failure | The operation remains the cause and ordered cleanup observations remain locally inspectable |
+| Cleanup interruption | The first `KeyboardInterrupt` or `SystemExit` retains control meaning after the remaining releases; prior operation and secondary cleanup observations remain attached |
+
+Interruptions carry `stage`, `published`, and `pending_name`. Successful
+staging removal clears the pending name. When teardown introduces the first
+interruption, an earlier operation failure stays available as `primary_error`
+and as the exception cause. A successful read or write followed by a teardown
+interruption carries `primary_error=None`. The file reader and inventory
+receiver preserve the relationship between that cause and the observations
+in `cleanup_error`.
+
+The existing filesystem helpers own regular-file streams, anchored parent
+traversal, identity checks and exclusive rename. This administrative owner composes
+those mechanics with its own collision and interruption policies. The released
+two-file report and manifest publishers keep their own replay policies. This
+boundary avoids routing distinct public contracts through one general workflow.
+Preparation and file traversal scale with artifact bytes; admission, sorting and
+independent scoring retain their separately bounded costs. The lifecycle adds
+constant resource state, with diagnostic storage proportional to observed
+cleanup failures. Exact source recomputation remains the bundle's verification
+step.
 
 [Enterprise #36](https://github.com/driftframestudios/lims-eln-enterprise-implementation/issues/36)
 owns the broader adapter handoff. [#40](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/40)
