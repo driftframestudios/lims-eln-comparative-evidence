@@ -33,6 +33,8 @@ fresh isolated worker loads the committed Python source from that tree. The same
 identity is rechecked immediately before the complete candidate is moved into its
 destination.
 
+### Candidate contents
+
 The candidate contains:
 
 - an accessible, responsive report index;
@@ -46,6 +48,8 @@ The candidate contains:
 - `projection-manifest.json`, which binds every other projected file to its byte
   count, SHA-256 identity, and source revision. The receiving publication check
   records the manifest's own digest.
+
+### Verify the candidate and accepted release
 
 `python3 tools/validate_repository.py` builds two isolated candidates and compares
 the complete inventories byte for byte.
@@ -84,6 +88,8 @@ immutable record. A later accepted main commit containing the release observatio
 supplies the Pages `sourceRevision`. The 0.3.2 relationship preserves reviewed
 Golden report digest
 `sha256:a2f92ae4acb9fb7d835d0a9b126bb1932ae69b06b094303180dd9fea7217b77c`.
+
+## Verify comparison reports
 
 The aggregate repository check creates the JSON and HTML reports twice in isolated
 directories and compares their exact bytes. The report binds each input's source and
