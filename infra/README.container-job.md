@@ -36,7 +36,7 @@ uv run --isolated --no-project --python 3.12 --managed-python -- \
   python -m unittest discover -s tests -p 'test_container_*.py' -v
 ```
 
-The fixture tests cover exact context membership, declared byte digests, path/file boundaries, clean failure, retained output, and configuration. A configured run must additionally establish the selected platform and actual confinement, repeatable output, image/dependency findings, and a fresh secret canary. Base-image identity and vulnerability status are separate observations. Tagging remains held by the five-repository hardening gate until those results and independent review are accepted. Existing hosted triggers, private-history proofs, main review protection, and publication settings retain their owners.
+The fixture tests cover exact context membership, declared byte digests, path/file boundaries, clean failure, retained output, and configuration. A configured run must additionally establish the selected platform and actual confinement, repeatable output, image/dependency findings, and a fresh secret canary. Base-image identity and vulnerability status are separate observations. Tagging remains held by the constellation hardening gate until those results and independent review are accepted. Existing hosted triggers, private-history proofs, main review protection, and publication settings retain their owners.
 
 [Docker build secrets](https://docs.docker.com/build/building/secrets/) and [Compose service controls](https://docs.docker.com/reference/compose-file/services/) supply the upstream contract.
 

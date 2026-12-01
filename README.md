@@ -165,7 +165,7 @@ report uses
   projection named by its release-bound digest;
 - the closure bundle's source-result digest independently reproduces the
   aggregate artifact digest;
-- all four governance receipt projections and detailed executable receipts are
+- all governance receipt projections and detailed executable receipts are
   present exactly once in the same future reality;
 - every projected artifact digest resolves to its detailed receipt;
 - the aggregate artifact binds the evidence basis and ordered family digests;
@@ -230,7 +230,7 @@ Receipt-family vocabulary is owned by program specification contract
 `RECEIPT-VOCABULARY-MAP-001` in
 `driftframestudios/lims-eln-program-specification` at repository path
 `specifications/receipt-vocabulary-map.v1.json`. Comparator schemas and redacted
-manifests use its four canonical governance-family values directly. The release
+manifests use its canonical governance-family values directly. The release
 manifest records this external repository coordinate, digest, and promotion state.
 
 ## Shared Golden Specimen verification
