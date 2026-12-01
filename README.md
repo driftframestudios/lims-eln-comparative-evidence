@@ -59,7 +59,7 @@ with its own scenario controls and acceptance evidence. The
 [administrative evaluation guide](docs/administrative-evaluation.md) explains
 the integration branch's offline pack, scoring, and isolated quick start.
 
-For the three existing scientific differences, continue with
+For the scientific differences, continue with
 [#44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44).
 Choose an environment through [Program #54](https://github.com/driftframestudios/lims-eln-program-specification/issues/54),
 and follow [#40](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/40)
@@ -108,13 +108,13 @@ claims, hosted changes, and release acceptance retain their named receivers.
 
 [Open the public Golden Specimen report](https://cometspectrum.io/reports/golden-specimen/comparison.html)
 or [inspect its machine-readable JSON](https://cometspectrum.io/reports/golden-specimen/comparison.json).
-Across 17 decision-relevant paths, the accepted report records:
+The accepted report classifies the comparison:
 
-| Classification | Count | Meaning |
-| --- | ---: | --- |
-| Agreement | 10 | Both producers emit the same decision-relevant value. |
-| Explainable variation | 4 | Execution-owned identifiers or timestamps differ while the compared meaning remains aligned. |
-| Material divergence | 3 | Scientific values need an accountable mapping before a reviewer can treat them as equivalent. |
+| Classification | Meaning |
+| --- | --- |
+| Agreement | Both producers emit the same decision-relevant value. |
+| Explainable variation | Execution-owned identifiers or timestamps differ while the compared meaning remains aligned. |
+| Material divergence | Scientific values need an accountable mapping before a reviewer can treat them as equivalent. |
 
 Both report inputs retain simulated authority. The public report supports
 inspection and design decisions; environment-observed evidence enters through
@@ -238,8 +238,7 @@ manifest records this external repository coordinate, digest, and promotion stat
 The named verification route compares the decision-relevant Golden Specimen result
 emitted by the durable workbench with the result emitted inside the accepted selected
 future. Both envelopes pass through the exact Program projection contract before any
-field is classified. The report includes all 17 closed projection leaves and uses
-three direct classifications:
+field is classified. The report classifies the projection using:
 
 - `agreement` for the same decision-relevant value;
 - `explainable_variation` for execution-owned identifiers and timestamps; and
@@ -258,9 +257,8 @@ The accepted 0.3.2 comparison binds Enterprise `v0.3.2` through its signed tag a
 commit, tree, and archive identities. That release changes the emitted
 implementation coordinate from `@0.3.1` to `@0.3.2`; its complete result, shared
 projection, producer detail, and provenance remain byte-identical across those
-Enterprise releases. The regenerated comparison retains the same classifications
-across all 17 paths: 10 agreement, 4 explainable variation, and 3 material
-divergence. Source, observation, source-constellation, and report identities advance
+Enterprise releases. The regenerated comparison retains the same classifications.
+Source, observation, source-constellation, and report identities advance
 so a reader can distinguish the new lineage from the unchanged compared result.
 
 A tag-to-tag Git tree comparison found identical blobs in the database, SQL,
