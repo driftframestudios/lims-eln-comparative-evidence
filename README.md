@@ -1,6 +1,6 @@
 # LIMS/ELN Comparative Evidence
 
-LIMS/ELN Comparative Evidence makes differences between two laboratory-system
+LIMS/ELN Comparative Evidence makes differences between paired laboratory-system
 result descriptions reviewable. It produces repeatable JSON and HTML reports
 through a shared-result check between simulated producers, a
 planned contract-shape exercise, and caller-supplied observed evidence. Each
@@ -89,7 +89,7 @@ python3 -m pip install --disable-pip-version-check --editable ".[validation]"
 python3 tools/validate_repository.py
 ```
 
-The validator regenerates both report families and the Pages candidate twice,
+The validator independently rebuilds the report families and the Pages candidate,
 compares complete byte inventories, checks the living orientation and README
 routes, validates schemas and release bindings, and scans repository text for
 credential-shaped material. The full review path also runs the complete unit
