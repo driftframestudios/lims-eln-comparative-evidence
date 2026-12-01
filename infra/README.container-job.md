@@ -65,6 +65,8 @@ using the existing bounded regular-file reader. Extra directory entries stay
 outside the prepared context. Keep acquisition separate from the build so the
 application installer remains offline.
 
+### Runtime base and installer
+
 The pinned Python 3.12.15 slim Trixie base supplies Debian 13 runtime packages.
 Its network-disabled guard verifies the release and architecture, checks the
 selected native package hash and metadata, and installs `liblzma5` version
@@ -87,6 +89,8 @@ metadata, scripts, and
 pip wheel, confirms patched pip, and installs the complete application closure
 into an explicit prefix. `--ignore-installed` ensures that prefix contains the
 required packages independently of the installer's global environment.
+
+### Final image and evidence
 
 The final stage receives only the application prefix at its matching
 `/usr/local` coordinates. Build-time checks confirm that pip and ensurepip import
