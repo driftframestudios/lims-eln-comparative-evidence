@@ -2,7 +2,7 @@
 
 LIMS/ELN Comparative Evidence makes differences between two laboratory-system
 result descriptions reviewable. It produces repeatable JSON and HTML reports
-through three routes: a shared-result check between two simulated producers, a
+through a shared-result check between simulated producers, a
 planned contract-shape exercise, and caller-supplied observed evidence. Each
 route keeps the origin and decision authority of its inputs visible.
 
