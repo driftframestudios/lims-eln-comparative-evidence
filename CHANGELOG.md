@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reconcile combined label and score populations when admitting reports,
+  preserve interruption and recovery state during teardown, bind acceptance
+  domains to distinct approvers, and preserve finite numeric comparisons.
+
 - Add administrative study comparison, lifecycle and report recovery routes.
   Bound the representation of admitted reports and validate primitive shapes
   before hash-based checks.
