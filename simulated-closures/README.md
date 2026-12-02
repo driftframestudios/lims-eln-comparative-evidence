@@ -7,17 +7,16 @@ validated closure bundle for a selected future reality.
 
 ## Current state
 
-The checked-in namespace contains guidance only. The canonical source fixture
-is
-[`future-reality-2028-06-30-v1.json`](../fixtures/simulated-closures/future-reality-2028-06-30-v1.json);
-reviewed admission output becomes a distinct release artifact in this namespace.
+Start with the [canonical source fixture](../fixtures/simulated-closures/future-reality-2028-06-30-v1.json).
+Use the reviewed admission output as the separate release artifact for
+comparison.
 
 ## Owner and schema
 
 The selected-future release steward owns admission. The bundle contract is
 [`simulated-closure-bundle.schema.json`](../schemas/simulated-closure-bundle.schema.json),
 and [`simulated_closure.py`](../src/comparative_evidence/simulated_closure.py)
-verifies the canonical Governance projection, four detailed receipt families,
+verifies the canonical Governance projection, detailed receipt families,
 family and aggregate digests, and immutable destination behavior.
 
 ## Use
@@ -34,6 +33,12 @@ PYTHONPATH=src python3 -m comparative_evidence.cli admit-simulated \
 The admitted bundle records `evidence_mode: simulated`,
 `closure_status: closed_in_simulation`, and
 `environment_observed_closure: separate_unasserted_state`.
+
+Generated manifests become visible after their complete bytes are verified.
+An identical generated-byte replay returns the accepted path; changed bytes
+require the namespace's new-identity route. Follow the
+[artifact publication guide](../docs/artifact-publication.md) when an interrupted
+run or an occupied entry needs recovery.
 
 ## Quickest fitting command
 

@@ -7,10 +7,9 @@ classification and redaction posture is suitable for source control.
 
 ## Current state
 
-The accepted 0.3.2 release contains guidance only and makes no persisted
-environment-evidence claim here. Tests construct a synthetic observed receipt
-inside their temporary boundary to exercise the schema and canonical receipt
-family vocabulary.
+Use the released files and their receipts to identify the environment
+observations a release carries. Tests construct a synthetic receipt in a
+temporary directory to exercise the schema and receipt vocabulary.
 
 ## Owner and schema
 
