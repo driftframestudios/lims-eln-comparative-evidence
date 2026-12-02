@@ -395,14 +395,9 @@ def validate_orientation_readmes(root: Path = ROOT) -> list[str]:
         findings.extend(_markdown_link_findings(path, root))
 
     root_readme = root / "README.md"
-    role_path = root / "release/repository-role.json"
-    if root_readme.is_file() and role_path.is_file():
+    if root_readme.is_file():
         root_content = root_readme.read_text(encoding="utf-8")
         visible_root_content = _unfenced_markdown(root_content)
-        role = json.loads(role_path.read_text(encoding="utf-8"))
-        counts = role.get("golden_specimen_verification", {}).get(
-            "classification_counts", {}
-        )
         required_result_routes = (
             "https://cometspectrum.io/reports/golden-specimen/comparison.html",
             "https://cometspectrum.io/reports/golden-specimen/comparison.json",
@@ -411,17 +406,6 @@ def validate_orientation_readmes(root: Path = ROOT) -> list[str]:
         for route in required_result_routes:
             if route not in visible_root_content:
                 findings.append(f"README.md requires result route {route!r}")
-        labels = {
-            "agreement": "Agreement",
-            "explainable_variation": "Explainable variation",
-            "material_divergence": "Material divergence",
-        }
-        for key, label in labels.items():
-            count = counts.get(key)
-            if f"| {label} | {count} |" not in visible_root_content:
-                findings.append(
-                    f"README.md must present {label!r} count {count!r}"
-                )
     return findings
 
 

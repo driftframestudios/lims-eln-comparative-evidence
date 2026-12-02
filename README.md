@@ -1,8 +1,8 @@
 # LIMS/ELN Comparative Evidence
 
-LIMS/ELN Comparative Evidence makes differences between two laboratory-system
+LIMS/ELN Comparative Evidence makes differences between paired laboratory-system
 result descriptions reviewable. It produces repeatable JSON and HTML reports
-through three routes: a shared-result check between two simulated producers, a
+through a shared-result check between simulated producers, a
 planned contract-shape exercise, and caller-supplied observed evidence. Each
 route keeps the origin and decision authority of its inputs visible.
 
@@ -12,7 +12,7 @@ chronology and contribution credit.
 
 ## Start with a comparison
 
-**Quick start, from this checkout with Python 3.12 or newer:**
+**Quick start, from the repository root with Python 3.11 or newer:**
 
 ```bash
 comparison_work="$(mktemp -d)"
@@ -59,23 +59,62 @@ with its own scenario controls and acceptance evidence. The
 [administrative evaluation guide](docs/administrative-evaluation.md) explains
 the integration branch's offline pack, scoring, and isolated quick start.
 
-For the three existing scientific differences, continue with
+For the scientific differences, continue with
 [#44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44).
 Choose an environment through [Program #54](https://github.com/driftframestudios/lims-eln-program-specification/issues/54),
 and follow [#40](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/40)
 for evidence admission and recovery procedures.
 
+## Choose your route
+
+| Reader job | Start here | Continue with |
+| --- | --- | --- |
+| Inspect the result | [Public Golden report](https://cometspectrum.io/reports/golden-specimen/comparison.html) | [Report JSON](https://cometspectrum.io/reports/golden-specimen/comparison.json) and [projection manifest](https://cometspectrum.io/projection-manifest.json) |
+| Recover release, report, and publication state | [`release/repository-role.json`](release/repository-role.json) | [`first-receipt.json`](first-receipt.json) and [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) |
+| Run or change the comparator | [Run it](#run-it) | [`AGENTS.md`](AGENTS.md), [`src/comparative_evidence/`](src/comparative_evidence/), and [`tests/`](tests/) |
+| Admit observed evidence | [`accepted/README.md`](accepted/README.md) | [`receipts/redacted/README.md`](receipts/redacted/README.md) |
+| Inspect selected-future closure | [`simulated-closures/README.md`](simulated-closures/README.md) | [`fixtures/simulated-closures/`](fixtures/simulated-closures/) |
+| Resume branch, release, and publication work | [`repository-reentry`](.agents/skills/repository-reentry/SKILL.md) | [`first-receipt.json`](first-receipt.json) |
+| Trace source and authority roles | [`source-authority-mapping`](.agents/skills/source-authority-mapping/SKILL.md) | [`constellation.lock.json`](constellation.lock.json) |
+| Change report or Pages behavior | [`deterministic-comparison-report-projection`](.agents/skills/deterministic-comparison-report-projection/SKILL.md) | [`tools/build_pages.py`](tools/build_pages.py) |
+| Review public or cross-repository wording | [`contextual-jargon-scan`](.agents/skills/contextual-jargon-scan/SKILL.md) | [`AGENTS.md`](AGENTS.md) |
+
+## Quickest proof
+
+From the repository root with Python 3.11 or newer, install the validation
+extra and run:
+
+```bash
+python3 -m pip install --disable-pip-version-check --editable ".[validation]"
+python3 tools/validate_repository.py
+```
+
+The validator independently rebuilds the report families and the Pages candidate,
+compares complete byte inventories, checks the living orientation and README
+routes, validates schemas and release bindings, and scans repository text for
+credential-shaped material. The full review path also runs the complete unit
+suite and signed-release history check:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 tools/verify_release_history.py
+```
+
+Passing checks establish source-owned behavior and identities at the inspected
+revision. Reader comprehension, Program-side receipt, observed-environment
+claims, hosted changes, and release acceptance retain their named receivers.
+
 ## First receipt
 
 [Open the public Golden Specimen report](https://cometspectrum.io/reports/golden-specimen/comparison.html)
 or [inspect its machine-readable JSON](https://cometspectrum.io/reports/golden-specimen/comparison.json).
-Across 17 decision-relevant paths, the accepted report records:
+The accepted report classifies the comparison:
 
-| Classification | Count | Meaning |
-| --- | ---: | --- |
-| Agreement | 10 | Both producers emit the same decision-relevant value. |
-| Explainable variation | 4 | Execution-owned identifiers or timestamps differ while the compared meaning remains aligned. |
-| Material divergence | 3 | Scientific values need an accountable mapping before a reviewer can treat them as equivalent. |
+| Classification | Meaning |
+| --- | --- |
+| Agreement | Both producers emit the same decision-relevant value. |
+| Explainable variation | Execution-owned identifiers or timestamps differ while the compared meaning remains aligned. |
+| Material divergence | Scientific values need an accountable mapping before a reviewer can treat them as equivalent. |
 
 Both report inputs retain simulated authority. The public report supports
 inspection and design decisions; environment-observed evidence enters through
@@ -103,44 +142,6 @@ places the Program specification constellation handoff in `ready` state; the
 machine lifecycle remains `settling` until that receiver records the distinct
 release, observation, publication, and report coordinates.
 
-## Choose your route
-
-| Reader job | Start here | Continue with |
-| --- | --- | --- |
-| Inspect the result | [Public Golden report](https://cometspectrum.io/reports/golden-specimen/comparison.html) | [Report JSON](https://cometspectrum.io/reports/golden-specimen/comparison.json) and [projection manifest](https://cometspectrum.io/projection-manifest.json) |
-| Recover release, report, and publication state | [`release/repository-role.json`](release/repository-role.json) | [`first-receipt.json`](first-receipt.json) and [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) |
-| Run or change the comparator | [Run it](#run-it) | [`AGENTS.md`](AGENTS.md), [`src/comparative_evidence/`](src/comparative_evidence/), and [`tests/`](tests/) |
-| Admit observed evidence | [`accepted/README.md`](accepted/README.md) | [`receipts/redacted/README.md`](receipts/redacted/README.md) |
-| Inspect selected-future closure | [`simulated-closures/README.md`](simulated-closures/README.md) | [`fixtures/simulated-closures/`](fixtures/simulated-closures/) |
-| Resume branch, release, and publication work | [`repository-reentry`](.agents/skills/repository-reentry/SKILL.md) | [`first-receipt.json`](first-receipt.json) |
-| Trace source and authority roles | [`source-authority-mapping`](.agents/skills/source-authority-mapping/SKILL.md) | [`constellation.lock.json`](constellation.lock.json) |
-| Change report or Pages behavior | [`deterministic-comparison-report-projection`](.agents/skills/deterministic-comparison-report-projection/SKILL.md) | [`tools/build_pages.py`](tools/build_pages.py) |
-| Review public or cross-repository wording | [`contextual-jargon-scan`](.agents/skills/contextual-jargon-scan/SKILL.md) | [`AGENTS.md`](AGENTS.md) |
-
-## Quickest proof
-
-After installing the validation extra with Python 3.11 or newer, run:
-
-```bash
-python3 -m pip install --disable-pip-version-check --editable ".[validation]"
-python3 tools/validate_repository.py
-```
-
-The validator regenerates both report families and the Pages candidate twice,
-compares complete byte inventories, checks the living orientation and README
-routes, validates schemas and release bindings, and scans repository text for
-credential-shaped material. The full review path also runs the complete unit
-suite and signed-release history check:
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 tools/verify_release_history.py
-```
-
-Passing checks establish source-owned behavior and identities at the inspected
-revision. Reader comprehension, Program-side receipt, observed-environment
-claims, hosted changes, and release acceptance retain their named receivers.
-
 ## Evidence posture
 
 The selected future is definitive within its declared simulation reality. An
@@ -158,115 +159,22 @@ report uses
 
 ## Evidence namespaces
 
-`simulated-closures/` receives a bundle after the comparator confirms:
-
-- the 2.0.1 closure bundle carries the exact governance 2.0.0 closure
-  projection named by its release-bound digest;
-- the closure bundle's source-result digest independently reproduces the
-  aggregate artifact digest;
-- all four governance receipt projections and detailed executable receipts are
-  present exactly once in the same future reality;
-- every projected artifact digest resolves to its detailed receipt;
-- the aggregate artifact binds the evidence basis and ordered family digests;
-- configured vendor, migration and restore, security and observability, and
-  Scientific/Quality/Regulatory criteria passed;
-- distinct simulated accountable roles share one acceptance basis.
-
-This path records `closed_in_simulation`, keeps environment-observed closure in
-`separate_unasserted_state`, and grants `production_authorization_effect: none`.
-It closes the receipts inside the selected future using simulated accountable roles
-and declared reference-environment coordinates; external environment encounters and
-personal identities remain in `separate_unasserted_state`.
-
-Evidence enters `accepted/` only through the admission gate. The gate requires:
-
-- `evidence_mode: observed`;
-- a named environment and immutable implementation identity;
-- a typed database-release coordinate binding the target data contract, migration
-  manifest, mechanism identity and execution semantics, observed migration and
-  release receipts, and resulting schema digest;
-- a raw-artifact digest and governed locator;
-- performer and independent reviewer identities;
-- an accountable approval for acceptance-stage records;
-- a classification and redaction statement.
-
-Observed records retain their independent admission path. Their presence extends the
-comparative surface while the selected future retains its declared simulation scope.
-
-Raw vendor exports, sensitive traces, credentials, regulated records, and observed
-envelopes live in governed evidence storage. This release includes the schemas and
-admission path; its `accepted/` and `receipts/redacted/` namespaces contain guidance
-and reserved locations rather than environment-evidence examples.
+[Observed evidence](accepted/README.md) and [simulated closures](simulated-closures/README.md)
+enter through their respective admission routes. The
+[comparison reference](COMPARISON-REFERENCE.md#evidence-namespaces) explains
+their proof and authority boundaries.
 
 ## Shared contract boundary
 
-Each local 1.2 envelope also passes through a contract-v1 compatibility projection
-before admission or comparison. The projection validates the shared envelope fields,
-evidence vocabulary, provenance shape, approval limits, observed-evidence posture,
-and finite JSON boundary while the local envelope retains its database-release and
-selected-future coordinates. The comparison profile, persisted simulation, and
-planned contract shape use `SCN-GOLDEN-SPECIMEN-001`; specimen revision and
-scientific-result expectations come from the same golden scenario that drives the
-simulator.
-
-The repository packages byte-identical scenario and schema snapshots with explicit
-version and digest bindings, so normal comparison and admission remain independently
-runnable. When the reviewed package or sibling source is available, this focused check
-proves snapshot identity and validates both observations through the authoritative
-Pydantic model:
-
-```bash
-python3 tools/check_contract_conformance.py \
-  --contract-source ../lims-eln-program-specification/src
-```
-
-The optional `contract-conformance` extra resolves the reviewed full-commit Program
-source on Python 3.12+. A future packaged distribution can replace that VCS
-coordinate after it preserves the same source identity. The standalone adapter keeps
-ordinary comparison available without a network or sibling checkout.
-
-Receipt-family vocabulary is owned by program specification contract
-`RECEIPT-VOCABULARY-MAP-001` in
-`driftframestudios/lims-eln-program-specification` at repository path
-`specifications/receipt-vocabulary-map.v1.json`. Comparator schemas and redacted
-manifests use its four canonical governance-family values directly. The release
-manifest records this external repository coordinate, digest, and promotion state.
+The [shared contract reference](COMPARISON-REFERENCE.md#shared-contract-boundary)
+explains the Program compatibility projection, bundled snapshots, and
+conformance check.
 
 ## Shared Golden Specimen verification
 
-The named verification route compares the decision-relevant Golden Specimen result
-emitted by the durable workbench with the result emitted inside the accepted selected
-future. Both envelopes pass through the exact Program projection contract before any
-field is classified. The report includes all 17 closed projection leaves and uses
-three direct classifications:
-
-- `agreement` for the same decision-relevant value;
-- `explainable_variation` for execution-owned identifiers and timestamps; and
-- `material_divergence` for scientific values whose meanings need an accountable
-  mapping before they can be treated as equivalent.
-
-Producer-specific detail remains available as source context and a canonical digest.
-It stays outside the field-by-field judgment. The durable fixture is a
-Comparator-owned snapshot generated from the accepted Enterprise source and its
-reviewed PostgreSQL proof route; it is identified as a snapshot rather than an
-Enterprise release artifact. Both inputs retain simulated authority, so this report
-supports design and implementation decisions while the observed-evidence lane keeps
-its independent provenance and acceptance route.
-
-The accepted 0.3.2 comparison binds Enterprise `v0.3.2` through its signed tag and exact
-commit, tree, and archive identities. That release changes the emitted
-implementation coordinate from `@0.3.1` to `@0.3.2`; its complete result, shared
-projection, producer detail, and provenance remain byte-identical across those
-Enterprise releases. The regenerated comparison retains the same classifications
-across all 17 paths: 10 agreement, 4 explainable variation, and 3 material
-divergence. Source, observation, source-constellation, and report identities advance
-so a reader can distinguish the new lineage from the unchanged compared result.
-
-A tag-to-tag Git tree comparison found identical blobs in the database, SQL,
-fixtures, PostgreSQL adapter, service, and domain paths. The earlier hosted proof
-continues to cover those paths, and the accepted Enterprise `v0.3.2` shared-contract
-source establishes the updated implementation coordinate. A future change in those
-behavior paths receives its own environment-bound proof.
+The [Golden Specimen reference](COMPARISON-REFERENCE.md#shared-golden-specimen-verification)
+explains the compared result, classification, lineage, and simulated evidence
+boundary.
 
 ## Run it
 
@@ -337,104 +245,11 @@ python -m pytest -q --doctest-modules \
 
 ## Build the Pages candidate
 
-The repository's Pages builder turns both synthetic comparison routes into a small
-inspection site. The Golden Specimen result is the primary reading path, and the
-contract-shape reference remains available beside it. Each readable report and JSON
-file preserves the exact bytes produced by the comparator. The surrounding index
-explains what each report establishes, links every material source file at one full
-Git revision, and records each projected file's byte count and SHA-256 identity.
+The [Pages and reports guide](PAGES-AND-REPORTS.md) explains the clean-source
+build, report identities, publication evidence, and artifact verification.
+Run it when preparing or inspecting a candidate.
 
-Run the builder from a clean checkout at the exact revision being inspected:
-
-```bash
-python3 -I -S -B tools/build_pages.py \
-  --source-revision <40-character-source-revision> \
-  --output ../lims-eln-comparative-pages
-```
-
-The default canonical location is the repository's GitHub Pages project path. A
-receiver can supply a verified HTTPS origin and matching CNAME explicitly when the
-publication route is selected. The fresh output directory lives outside the source
-worktree, keeps retained files visible, and gives each build one complete inventory.
-
-The isolated Python invocation keeps caller package paths, site customization, and
-cached project bytecode outside the publication runtime. The builder clears
-caller-supplied Git redirection and configuration variables, then
-confirms the repository root, origin, private Git directory, exact `HEAD`, index, and
-worktree. Every tracked path must resolve to a regular `HEAD` blob with the same bytes
-and executable bit in the index and worktree. Report inputs and contract resources are
-materialized from those blobs into a temporary source tree outside the checkout. A
-fresh isolated worker loads the committed Python source from that tree. The same source
-identity is rechecked immediately before the complete candidate is moved into its
-destination.
-
-The candidate contains:
-
-- an accessible, responsive report index;
-- the byte-identical Golden Specimen `comparison.json` and `comparison.html` runtime
-  outputs as the primary inspection route;
-- the byte-identical contract-shape reference report as a separate comparison
-  exercise;
-- a short data-use and crawler-intent note;
-- the approved MAPS Evaluations then BIG-bench marker stack on every HTML page;
-- `.nojekyll`; and
-- `projection-manifest.json`, which binds every other projected file to its byte
-  count, SHA-256 identity, and source revision. The receiving publication check
-  records the manifest's own digest.
-
-`python3 tools/validate_repository.py` builds two isolated candidates and compares
-the complete inventories byte for byte.
-The accepted 0.3.2 comparison is content-addressed by its constellation lock,
-both report digests, and source-constellation digest. Signed tag
-`comparison-v0.3.2` identifies accepted commit
-`0289ff835c790693a769347e69da0abdcfaa47de`; the comparison and release share Git
-tree `60c85e4206e2d487dac83d521401816dec0f34ae`. The additive promotion
-observation binds those objects, the reproducible release archive, and the
-successful hosted check.
-
-The accepted 0.3.2 observation carrier is
-`2cca88982444ebc8280f9eb2891d97bf25dbeb95`: it contains the exact
-promotion-observation blob, descends from that signed release, and supplies the
-Pages `sourceRevision`. Docs revision
-`6ccc087875b439eb70304771f534434acae3f01c` publishes the complete projection at
-`https://cometspectrum.io/`. Its manifest has SHA-256
-`38d01a78be6804d04bc4f24c412777b8cb08fe2c65372e278480c106b4bcbeea`.
-Pages run `33839764767` completed successfully; every hosted file matched the
-generated projection byte for byte. Desktop and narrow-viewport browser review
-also confirmed a page-contained, keyboard-focusable table scroller and readable
-Classification values.
-
-The historical promotion receipt records the signed `comparison-v0.3.1` release:
-its tag object, accepted commit and tree, reproducible archive, and successful
-hosted checks. Its later observation carrier
-`fadbb1aba21a828eb56ee35c0abb4bb32b7f498c` and docs revision
-`ff9a82f78b15b07ab90774032d2ec7a7bfd2bcd1` preserve the prior public projection.
-The living release role retains that complete publication record alongside the
-current 0.3.2 coordinates. Both releases keep the comparison's simulated authority,
-separate environment-observed path, and zero production-authorization effect.
-
-The Golden report identity includes the accepted Program, Governance, Enterprise,
-and Simulation source coordinates. Each Comparator release retains its own
-immutable record. A later accepted main commit containing the release observation
-supplies the Pages `sourceRevision`. The 0.3.2 relationship preserves reviewed
-Golden report digest
-`sha256:a2f92ae4acb9fb7d835d0a9b126bb1932ae69b06b094303180dd9fea7217b77c`.
-
-The aggregate repository check creates the JSON and HTML reports twice in isolated
-directories and compares their exact bytes. The report binds each input's source and
-provenance by digest while governed locators and non-reportable values remain outside
-both outputs. Comparison-profile paths use one canonical object-and-array format,
-so a malformed or ambiguous path returns to profile correction before it can be
-treated as missing evidence.
-
-Report artifact verification requires an operating system with `O_NOFOLLOW` support
-and opens each leaf through that descriptor boundary. The report root and its parent
-directory remain deployment-owned coordinates; a deployment that permits concurrent
-directory replacement supplies an additional directory-descriptor or isolation
-boundary before verification begins.
-
-[`docs/migration-mechanism-comparison.md`](docs/migration-mechanism-comparison.md)
-defines this comparison boundary and its residual architecture decision.
+## Admit and compare evidence
 
 The released profile also declares every required comparison path and the preferred
 direction for recovery time and manual effort. A missing governed path becomes a
