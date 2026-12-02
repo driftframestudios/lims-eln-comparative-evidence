@@ -137,6 +137,14 @@ the final name while termination signals wait for the ownership record.
 | Operation plus teardown failure | The operation remains the cause and ordered cleanup observations remain locally inspectable |
 | Cleanup interruption | The first `KeyboardInterrupt` or `SystemExit` retains control meaning after the remaining releases; prior operation and secondary cleanup observations remain attached |
 
+Interruptions carry `stage`, `published`, and `pending_name`. Successful
+staging removal clears the pending name. When teardown introduces the first
+interruption, an earlier operation failure stays available as `primary_error`
+and as the exception cause. A successful read or write followed by a teardown
+interruption carries `primary_error=None`. The file reader and inventory
+receiver preserve the relationship between that cause and the observations
+in `cleanup_error`.
+
 The existing filesystem helpers own regular-file streams, anchored parent
 traversal, identity checks and exclusive rename. This administrative owner composes
 those mechanics with its own collision and interruption policies. The released
@@ -172,13 +180,21 @@ records through attributes, such as `report.eligibility.pairs`; their JSON
 field names and values stay stable.
 
 Admission checks strict JSON, finite numbers, unique keys, a 4 MiB input and
-canonical-output ceiling, 32 container levels, and 100,000 decoded values.
+canonical-output ceiling, 32 container levels, and 773,229 decoded values.
 Program's lexical depth check runs before decoding; its decoded-value and
 bounded-output helpers retain their original ownership. The model permits
 2 through 512 run records, 1 through 256 Program pairs, up to 4,096 attempts,
 1 through 8 cohorts, and up to 16,384 distinct label rows. Nested Program
 collections retain their own declared bounds. These limits bound accepted
 representations; process memory and elapsed time require separate observations.
+
+The decoded-value budget counts containers, member names and scalar values. It
+covers the full generated record envelope: 213 fixed values, 35 per label row,
+39 per run, 19 per cohort, and 701 per pair (both Program comparison copies plus
+eligibility with 32 controls and 36 reasons). The independent 4 MiB byte limit
+continues to apply. The largest authored repeat count with sixteen distinct
+prediction labels per completed run has a producer-to-admission-to-bundle
+regression, including its HTML semantic twin.
 
 Counts use strict integers and exact equality. Ratios carry a numerator,
 denominator, and value in [0, 1]; a zero denominator requires a zero numerator
@@ -195,6 +211,12 @@ eligibility governs paired estimates. Macro F1 divides by the distinct labels
 appearing in either expected or observed sets of scored runs; prediction-only
 labels contribute zero F1. An empty label union produces `null` macro F1.
 Two matching empty sets still have exact agreement and Jaccard one.
+Only positive-Jaccard runs can contribute true positives: each label contributes
+at most once per such run. Admission enumerates the finite intersection/union
+sizes allowed by two sixteen-label sets and each reported Jaccard value, using
+the declared float tolerance. Their minimum and maximum intersection totals
+bound aggregate true positives. These necessary bounds reconcile the encoded
+populations while source recomputation retains full label-set provenance.
 
 A saved report preserves declared counts and coherent relationships. The
 1.0.0 format omits per-run retry histories, raw expected/observed label sets,
