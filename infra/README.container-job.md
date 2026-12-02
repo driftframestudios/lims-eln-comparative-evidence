@@ -4,9 +4,13 @@ This repository uses the prepared-input and confined-runtime pattern from Enterp
 
 ## Prepare and run
 
-Choose a reviewed source checkout or a verified source-carrier component. Keep it quiescent during preparation. This route records content digests; the accepted source receipt supplies Git lineage separately. Select new external context and output directories through shell variables. The output directory belongs to the invoking non-root user.
+Choose a reviewed source checkout or a verified source-carrier component. Keep it quiescent during preparation. This route records content digests; the accepted source receipt supplies Git lineage separately. Select new absolute external context and output paths in `LIMS_JOB_CONTEXT` and
+`LIMS_JOB_OUTPUT`. The output directory belongs to the invoking non-root user.
+Set the patch and architecture variables described below before starting. Export
+the context and output paths so Compose can read them.
 
 ```sh
+export LIMS_JOB_CONTEXT LIMS_JOB_OUTPUT
 mkdir -m 700 "$LIMS_JOB_OUTPUT" &&
 uv run --isolated --no-project --python 3.12 --managed-python -- \
   python infra/container_job.py "$LIMS_JOB_CONTEXT" --patches "$LIMS_JOB_PATCHES" --architecture "$LIMS_JOB_ARCHITECTURE" &&
@@ -32,7 +36,7 @@ uv run --isolated --no-project --python 3.12 --managed-python -- \
   python -m unittest discover -s tests -p 'test_container_*.py' -v
 ```
 
-The fixture tests cover exact context membership, declared byte digests, path/file boundaries, clean failure, retained output, and configuration. A configured run must additionally establish the selected platform and actual confinement, repeatable output, image/dependency findings, and a fresh secret canary. Base-image identity and vulnerability status are separate observations. Tagging remains held by the five-repository hardening gate until those results and independent review are accepted. Existing hosted triggers, private-history proofs, main review protection, and publication settings retain their owners.
+The fixture tests cover exact context membership, declared byte digests, path/file boundaries, clean failure, retained output, and configuration. A configured run must additionally establish the selected platform and actual confinement, repeatable output, image/dependency findings, and a fresh secret canary. Base-image identity and vulnerability status are separate observations. Tagging remains held by the constellation hardening gate until those results and independent review are accepted. Existing hosted triggers, private-history proofs, main review protection, and publication settings retain their owners.
 
 [Docker build secrets](https://docs.docker.com/build/building/secrets/) and [Compose service controls](https://docs.docker.com/reference/compose-file/services/) supply the upstream contract.
 
@@ -61,6 +65,8 @@ using the existing bounded regular-file reader. Extra directory entries stay
 outside the prepared context. Keep acquisition separate from the build so the
 application installer remains offline.
 
+### Runtime base and installer
+
 The pinned Python 3.12.15 slim Trixie base supplies Debian 13 runtime packages.
 Its network-disabled guard verifies the release and architecture, checks the
 selected native package hash and metadata, and installs `liblzma5` version
@@ -83,6 +89,8 @@ metadata, scripts, and
 pip wheel, confirms patched pip, and installs the complete application closure
 into an explicit prefix. `--ignore-installed` ensures that prefix contains the
 required packages independently of the installer's global environment.
+
+### Final image and evidence
 
 The final stage receives only the application prefix at its matching
 `/usr/local` coordinates. Build-time checks confirm that pip and ensurepip import

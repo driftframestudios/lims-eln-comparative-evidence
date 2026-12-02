@@ -65,7 +65,7 @@ authority. The current empty namespace establishes no environment claim.
 - Review source-control-safe receipt projection in
   [`../receipts/redacted/README.md`](../receipts/redacted/README.md).
 - Compare a qualified observed envelope through the root
-  [observed comparison route](../README.md#run-it).
+  [observed comparison route](../README.md#admit-and-compare-evidence).
 - Inspect release and evidence posture in
   [`../release/repository-role.json`](../release/repository-role.json).
 

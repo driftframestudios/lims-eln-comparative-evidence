@@ -17,7 +17,7 @@ reviewed admission output becomes a distinct release artifact in this namespace.
 The selected-future release steward owns admission. The bundle contract is
 [`simulated-closure-bundle.schema.json`](../schemas/simulated-closure-bundle.schema.json),
 and [`simulated_closure.py`](../src/comparative_evidence/simulated_closure.py)
-verifies the canonical Governance projection, four detailed receipt families,
+verifies the canonical Governance projection, detailed receipt families,
 family and aggregate digests, and immutable destination behavior.
 
 ## Use

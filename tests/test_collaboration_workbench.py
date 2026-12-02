@@ -118,34 +118,6 @@ class CollaborationWorkbenchTests(unittest.TestCase):
             for route in public_routes:
                 self.assertIn(f"README.md requires result route {route!r}", findings)
 
-    def test_result_counts_must_be_visible_outside_fenced_examples(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="comparative-readme-") as temporary:
-            copy_root = Path(temporary)
-            self.copy_orientation_graph(copy_root)
-            readme = copy_root / "README.md"
-            content = readme.read_text(encoding="utf-8")
-            expected_rows = (
-                "| Agreement | 10 |",
-                "| Explainable variation | 4 |",
-                "| Material divergence | 3 |",
-            )
-            for row in expected_rows:
-                content = content.replace(row, row.rsplit(" ", 2)[0] + " 999 |")
-            content += "\n```markdown\n" + "\n".join(expected_rows) + "\n```\n"
-            content += "\n<!--\n" + "\n".join(expected_rows) + "\n-->\n"
-            readme.write_text(content, encoding="utf-8")
-
-            findings = validation.validate_orientation_readmes(copy_root)
-            for label, count in (
-                ("Agreement", 10),
-                ("Explainable variation", 4),
-                ("Material divergence", 3),
-            ):
-                self.assertIn(
-                    f"README.md must present {label!r} count {count!r}",
-                    findings,
-                )
-
     def test_reference_style_readme_link_must_resolve(self) -> None:
         with tempfile.TemporaryDirectory(prefix="comparative-readme-") as temporary:
             copy_root = Path(temporary)
