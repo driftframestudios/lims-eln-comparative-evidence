@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add administrative study comparison, lifecycle and report recovery routes.
+  Bound the representation of admitted reports and validate primitive shapes
+  before hash-based checks.
+- Add an executable example for path lookup and missing evidence, and lead
+  readers to the comparison command and report verification routes.
+- Keep the supported Python and artifact workflow pins aligned with the
+  accepted main maintenance repair.
+
 - Receive Enterprise `v0.3.2` through its signed tag and exact release coordinate,
   then advance the Comparator-owned observation, source constellation, and
   deterministic report identities.
