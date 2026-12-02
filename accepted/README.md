@@ -7,9 +7,9 @@ provenance-complete evidence envelope for later comparison.
 
 ## Current state
 
-The checked-in namespace contains guidance only. Admission tests write accepted
-envelopes to temporary directories, and a generated manifest enters source
-control after its evidence owner approves a reviewed, redacted form.
+Admission tests write accepted envelopes to temporary directories. The
+evidence owner approves the reviewed, redacted form before a generated
+manifest enters source control.
 
 ## Owner and schema
 
@@ -64,7 +64,7 @@ and rejects a mismatched posture inside its temporary test boundary.
 A file in this namespace records a qualified admission at its named source and
 review coordinates. Its presence extends the comparison surface while the
 accountable acceptance record and governed raw evidence retain their own
-authority. The current empty namespace establishes no environment claim.
+authority.
 
 ## Next route
 

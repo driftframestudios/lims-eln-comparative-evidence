@@ -7,10 +7,9 @@ validated closure bundle for a selected future reality.
 
 ## Current state
 
-The checked-in namespace contains guidance only. The canonical source fixture
-is
-[`future-reality-2028-06-30-v1.json`](../fixtures/simulated-closures/future-reality-2028-06-30-v1.json);
-reviewed admission output becomes a distinct release artifact in this namespace.
+Start with the [canonical source fixture](../fixtures/simulated-closures/future-reality-2028-06-30-v1.json).
+Use the reviewed admission output as the separate release artifact for
+comparison.
 
 ## Owner and schema
 

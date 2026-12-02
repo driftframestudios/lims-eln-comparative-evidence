@@ -60,7 +60,7 @@ insurance and downstream-outcome evaluation portfolio belongs to
 [#41](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/41),
 with its own scenario controls and acceptance evidence. The
 [administrative evaluation guide](docs/administrative-evaluation.md) explains
-the integration branch's offline pack, scoring, and isolated quick start.
+how to run the offline pack and interpret its scores.
 
 For the scientific differences, continue with
 [#44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44).
@@ -139,11 +139,11 @@ promotion state, and publication coordinates. The living orientation set is
 | `develop` | Reconciled integration line for the next reviewed source extension | [`machine-node.json`](machine-node.json), [`first-receipt.json`](first-receipt.json), and [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) |
 | `docs` | Generated, source-bound public projection | [`projection-manifest.json`](https://cometspectrum.io/projection-manifest.json) and [`tools/build_pages.py`](tools/build_pages.py) |
 
-`develop` retains the accepted 0.3.2 report and release identities until a
-later protected promotion establishes a successor. The current living horizon
-places the Program specification constellation handoff in `ready` state; the
-machine lifecycle remains `settling` until that receiver records the distinct
-release, observation, publication, and report coordinates.
+The [promotion review](https://github.com/driftframestudios/lims-eln-comparative-evidence/pull/61)
+identifies the proposed changes to report admission and recovery. The
+[constellation lock](constellation.lock.json) records the sources of the
+accepted Golden Specimen report. Use the Coordination Horizon for the next
+handoff.
 
 ## Evidence posture
 
@@ -314,13 +314,11 @@ Governance 2.2 to validate their current orientation records, while the 0.3.2
 [`constellation.lock.json`](constellation.lock.json) retains Governance 2.1 as the
 source coordinate for the accepted Golden report. Released admission policy,
 bounded operations, and accountable roles continue to authorize runtime effects.
-The 0.3.1 and 0.3.2 promotion and publication work items remain complete. A
-completed living-orientation item records the move to Governance 2.2 while
-preserving the accepted Golden report and its source constellation. The current
-`ready` item carries the signed release, observation carrier, report digest,
-and public projection into the Program specification constellation while the
-machine lifecycle remains `settling`. Program-side receiving evidence completes
-that handoff.
+Comparison's role record identifies the signed release, observation carrier,
+report digest, and public projection. The
+[Program promotion review](https://github.com/driftframestudios/lims-eln-program-specification/pull/84)
+records the proposed use of that return in the successor constellation.
+The Coordination Horizon supplies the next receiving action.
 
 ## Comparative literacy
 
